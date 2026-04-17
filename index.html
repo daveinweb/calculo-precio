@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora Freelance 2026 - David Developer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style> body { font-family: system-ui; } </style>
+</head>
+<body class="bg-gray-50 py-10">
+  <div class="max-w-4xl mx-auto bg-white shadow-xl rounded-3xl p-8">
+    <h1 class="text-4xl font-bold text-center mb-8 text-indigo-700">Calculadora de Tarifas & Paquetes Freelance</h1>
+    
+    <!-- Datos personales -->
+    <div class="grid grid-cols-2 gap-6 mb-10">
+      <div>
+        <label class="block text-sm font-medium mb-2">Gastos mensuales fijos (MXN)</label>
+        <input id="gastos" type="number" value="12000" class="w-full border rounded-xl px-4 py-3 text-xl">
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-2">Ingreso neto deseado mensual (MXN)</label>
+        <input id="ingreso" type="number" value="45000" class="w-full border rounded-xl px-4 py-3 text-xl">
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-2">% Impuestos (ISR+IVA aprox.)</label>
+        <input id="impuestos" type="number" value="30" class="w-full border rounded-xl px-4 py-3 text-xl">
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-2">Horas facturables reales/mes</label>
+        <input id="horas" type="number" value="120" class="w-full border rounded-xl px-4 py-3 text-xl">
+      </div>
+    </div>
+
+    <button onclick="calcular()" 
+            class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-4 rounded-2xl text-xl mb-10">
+      Calcular mi Tarifa Mínima y Paquetes
+    </button>
+
+    <div id="resultado" class="hidden">
+      <h2 class="text-2xl font-bold mb-4">Tu tarifa horaria mínima: <span id="tarifa" class="text-emerald-600"></span></h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Desarrollo Web -->
+        <div class="border rounded-2xl p-6">
+          <h3 class="font-semibold text-lg mb-4">Desarrollo Web</h3>
+          <div class="space-y-4">
+            <div>Básico: <span id="web-basico" class="font-bold"></span></div>
+            <div>Estándar: <span id="web-estandar" class="font-bold"></span></div>
+            <div>Premium: <span id="web-premium" class="font-bold"></span></div>
+          </div>
+        </div>
+        
+        <!-- APIs -->
+        <div class="border rounded-2xl p-6">
+          <h3 class="font-semibold text-lg mb-4">APIs / Backend</h3>
+          <div class="space-y-4">
+            <div>Básico: <span id="api-basico" class="font-bold"></span></div>
+            <div>Estándar: <span id="api-estandar" class="font-bold"></span></div>
+            <div>Premium: <span id="api-premium" class="font-bold"></span></div>
+          </div>
+        </div>
+        
+        <!-- Marketing -->
+        <div class="border rounded-2xl p-6">
+          <h3 class="font-semibold text-lg mb-4">Marketing Digital</h3>
+          <div class="space-y-4">
+            <div>Básico: <span id="mkt-basico" class="font-bold"></span></div>
+            <div>Estándar: <span id="mkt-estandar" class="font-bold"></span></div>
+            <div>Premium: <span id="mkt-premium" class="font-bold"></span></div>
+          </div>
+        </div>
+      </div>
+      
+      <p class="text-center mt-8 text-sm text-gray-500">✅ Copia estos precios a tu propuesta. Ajusta el margen según experiencia.</p>
+    </div>
+  </div>
+
+  <script>
+    function calcular() {
+      const gastos = parseFloat(document.getElementById('gastos').value) || 0;
+      const ingreso = parseFloat(document.getElementById('ingreso').value) || 0;
+      const impuestos = parseFloat(document.getElementById('impuestos').value) || 0;
+      const horas = parseFloat(document.getElementById('horas').value) || 120;
+
+      const neto = gastos + ingreso;
+      const bruto = neto / (1 - impuestos / 100);
+      const tarifaHora = Math.round(bruto / horas);
+
+      document.getElementById('tarifa').textContent = `$${tarifaHora} MXN/hora`;
+
+      // Horas estimadas por paquete (2026)
+      const paquetes = {
+        web: { basico: 25, estandar: 55, premium: 110 },
+        api: { basico: 30, estandar: 50, premium: 90 },
+        mkt: { basico: 20, estandar: 40, premium: 70 }
+      };
+
+      // Multiplicador proyecto fijo (1.35 para margen)
+      const multiplicador = 1.35;
+
+      document.getElementById('web-basico').textContent = `$${(tarifaHora * paquetes.web.basico * multiplicador).toLocaleString('es-MX')}`;
+      document.getElementById('web-estandar').textContent = `$${(tarifaHora * paquetes.web.estandar * multiplicador).toLocaleString('es-MX')}`;
+      document.getElementById('web-premium').textContent = `$${(tarifaHora * paquetes.web.premium * multiplicador).toLocaleString('es-MX')}`;
+
+      document.getElementById('api-basico').textContent = `$${(tarifaHora * paquetes.api.basico * multiplicador).toLocaleString('es-MX')}`;
+      document.getElementById('api-estandar').textContent = `$${(tarifaHora * paquetes.api.estandar * multiplicador).toLocaleString('es-MX')}`;
+      document.getElementById('api-premium').textContent = `$${(tarifaHora * paquetes.api.premium * multiplicador).toLocaleString('es-MX')}`;
+
+      document.getElementById('mkt-basico').textContent = `$${(tarifaHora * paquetes.mkt.basico * multiplicador).toLocaleString('es-MX')}`;
+      document.getElementById('mkt-estandar').textContent = `$${(tarifaHora * paquetes.mkt.estandar * multiplicador).toLocaleString('es-MX')}`;
+      document.getElementById('mkt-premium').textContent = `$${(tarifaHora * paquetes.mkt.premium * multiplicador).toLocaleString('es-MX')}`;
+
+      document.getElementById('resultado').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
