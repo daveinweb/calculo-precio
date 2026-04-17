@@ -3,115 +3,297 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Calculadora Freelance 2026 - David Developer</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style> body { font-family: system-ui; } </style>
+  <title>Calculadora Freelance 2026 • David</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: #111118;
+      --surface2: #16161f;
+      --border: #1e1e2e;
+      --accent: #6ee7b7;
+      --accent2: #38bdf8;
+      --accent3: #f472b6;
+      --gold: #fbbf24;
+      --text: #e2e8f0;
+      --muted: #64748b;
+      --white: #ffffff;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: linear-gradient(rgba(110,231,183,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(110,231,183,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 60px 24px; position: relative; z-index: 1; }
+
+    .header { display: flex; justify-content: space-between; margin-bottom: 60px; padding-bottom: 32px; border-bottom: 1px solid var(--border); }
+    .brand { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
+
+    h1 { font-family: 'Syne', sans-serif; font-size: clamp(32px, 5.5vw, 52px); font-weight: 800; line-height: 1.05; margin-bottom: 12px; }
+    h1 span { color: var(--accent); }
+
+    .step { margin-bottom: 80px; }
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    /* Paso 1: Servicios */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 28px 24px;
+      text-align: center;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    .service-card:hover, .service-card.active {
+      border-color: var(--accent);
+      background: var(--surface2);
+      transform: translateY(-4px);
+    }
+    .service-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 17px;
+      margin: 16px 0 8px;
+    }
+    .service-card p { font-size: 13px; color: var(--muted); }
+
+    /* Paso 2 y Resultado */
+    .input-group { margin-bottom: 28px; }
+    .input-group label {
+      display: block;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .input-group input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--white);
+      font-size: 17px;
+      padding: 16px 20px;
+      border-radius: 4px;
+      font-family: 'DM Mono', monospace;
+    }
+    .input-group input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px rgba(110,231,183,0.1); }
+
+    .btn {
+      width: 100%;
+      background: var(--accent);
+      color: #0a0a0f;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 18px;
+      border: none;
+      border-radius: 4px;
+      font-size: 15px;
+      cursor: pointer;
+      margin: 40px 0;
+    }
+    .btn:hover { background: #a3f1d0; }
+
+    .result { display: none; animation: fadeUp 0.6s ease; }
+    .tarifa-principal { font-family: 'Syne', sans-serif; font-size: 48px; font-weight: 800; color: var(--accent); }
+    .pricing-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 32px;
+      margin-top: 40px;
+    }
+    .price-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14.5px;
+    }
+    .price-item:last-child { border-bottom: none; }
+    .price-item span:last-child { font-family: 'DM Mono', monospace; color: var(--accent); font-weight: 500; }
+
+    @keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+
+    .footer { margin-top: 100px; text-align:center; font-family:'DM Mono',monospace; font-size:11px; color:var(--muted); }
+  </style>
 </head>
-<body class="bg-gray-50 py-10">
-  <div class="max-w-4xl mx-auto bg-white shadow-xl rounded-3xl p-8">
-    <h1 class="text-4xl font-bold text-center mb-8 text-indigo-700">Calculadora de Tarifas & Paquetes Freelance</h1>
-    
-    <!-- Datos personales -->
-    <div class="grid grid-cols-2 gap-6 mb-10">
-      <div>
-        <label class="block text-sm font-medium mb-2">Gastos mensuales fijos (MXN)</label>
-        <input id="gastos" type="number" value="12000" class="w-full border rounded-xl px-4 py-3 text-xl">
-      </div>
-      <div>
-        <label class="block text-sm font-medium mb-2">Ingreso neto deseado mensual (MXN)</label>
-        <input id="ingreso" type="number" value="45000" class="w-full border rounded-xl px-4 py-3 text-xl">
-      </div>
-      <div>
-        <label class="block text-sm font-medium mb-2">% Impuestos (ISR+IVA aprox.)</label>
-        <input id="impuestos" type="number" value="30" class="w-full border rounded-xl px-4 py-3 text-xl">
-      </div>
-      <div>
-        <label class="block text-sm font-medium mb-2">Horas facturables reales/mes</label>
-        <input id="horas" type="number" value="120" class="w-full border rounded-xl px-4 py-3 text-xl">
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand">DAVID • FREELANCE</div>
+      <div style="font-family:'DM Mono',monospace; font-size:12px; color:var(--muted); text-align:right;">
+        Calculadora 2026<br>
+        <strong>Multi-Servicio</strong>
       </div>
     </div>
 
-    <button onclick="calcular()" 
-            class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-4 rounded-2xl text-xl mb-10">
-      Calcular mi Tarifa Mínima y Paquetes
-    </button>
+    <h1>Calculadora de Tarifas<br><span>Freelance</span></h1>
+    <p style="color:var(--muted); max-width:620px; margin-bottom:60px;">Elige tu servicio → Ingresa tus números → Obtén paquetes competitivos automáticamente.</p>
 
-    <div id="resultado" class="hidden">
-      <h2 class="text-2xl font-bold mb-4">Tu tarifa horaria mínima: <span id="tarifa" class="text-emerald-600"></span></h2>
-      
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- Desarrollo Web -->
-        <div class="border rounded-2xl p-6">
-          <h3 class="font-semibold text-lg mb-4">Desarrollo Web</h3>
-          <div class="space-y-4">
-            <div>Básico: <span id="web-basico" class="font-bold"></span></div>
-            <div>Estándar: <span id="web-estandar" class="font-bold"></span></div>
-            <div>Premium: <span id="web-premium" class="font-bold"></span></div>
-          </div>
-        </div>
-        
-        <!-- APIs -->
-        <div class="border rounded-2xl p-6">
-          <h3 class="font-semibold text-lg mb-4">APIs / Backend</h3>
-          <div class="space-y-4">
-            <div>Básico: <span id="api-basico" class="font-bold"></span></div>
-            <div>Estándar: <span id="api-estandar" class="font-bold"></span></div>
-            <div>Premium: <span id="api-premium" class="font-bold"></span></div>
-          </div>
-        </div>
-        
-        <!-- Marketing -->
-        <div class="border rounded-2xl p-6">
-          <h3 class="font-semibold text-lg mb-4">Marketing Digital</h3>
-          <div class="space-y-4">
-            <div>Básico: <span id="mkt-basico" class="font-bold"></span></div>
-            <div>Estándar: <span id="mkt-estandar" class="font-bold"></span></div>
-            <div>Premium: <span id="mkt-premium" class="font-bold"></span></div>
-          </div>
-        </div>
+    <!-- Paso 1: Elegir servicio -->
+    <div id="step1" class="step">
+      <div class="section-label">Paso 1 — Elige el servicio</div>
+      <div class="services-grid" id="servicesGrid">
+        <!-- Se llenan con JS -->
       </div>
+    </div>
+
+    <!-- Paso 2: Datos base -->
+    <div id="step2" class="step" style="display:none;">
+      <div class="section-label">Paso 2 — Tus números base</div>
+      <div id="serviceTitle" style="font-family:'Syne',sans-serif; font-size:22px; margin-bottom:30px; color:var(--accent);"></div>
       
-      <p class="text-center mt-8 text-sm text-gray-500">✅ Copia estos precios a tu propuesta. Ajusta el margen según experiencia.</p>
+      <div class="input-group">
+        <label>Gastos mensuales fijos (MXN)</label>
+        <input type="number" id="gastos" value="15000">
+      </div>
+      <div class="input-group">
+        <label>Ingreso neto deseado mensual (MXN)</label>
+        <input type="number" id="ingreso" value="55000">
+      </div>
+      <div class="input-group">
+        <label>Impuestos aproximados (%)</label>
+        <input type="number" id="impuestos" value="30">
+      </div>
+      <div class="input-group">
+        <label>Horas facturables reales al mes</label>
+        <input type="number" id="horas" value="115">
+      </div>
+
+      <button onclick="calcular()" class="btn">CALCULAR TARIFA Y PAQUETES</button>
+      <button onclick="volverAServicios()" style="background:transparent; color:var(--muted); border:1px solid var(--border);">← Cambiar de servicio</button>
+    </div>
+
+    <!-- Resultado -->
+    <div id="resultado" class="result">
+      <div class="section-label">Resultado para <span id="resultService"></span></div>
+      <div class="tarifa-principal" id="tarifaHora"></div>
+      <div style="font-family:'DM Mono',monospace; font-size:12px; color:var(--muted);">MXN por hora (bruta) • 2026</div>
+
+      <div class="pricing-card">
+        <h3 style="margin-bottom:24px; font-family:'Syne',sans-serif;">Paquetes Recomendados</h3>
+        <div id="priceItems"></div>
+      </div>
+
+      <div style="margin-top:50px; font-size:13px; color:var(--muted);">
+        Recomendación: Empieza con precio fijo por proyecto. Para mantenimiento y contenido, ofrece retenedores mensuales.
+      </div>
+    </div>
+
+    <div class="footer">
+      Versión multi-servicio • Incluye Diseño UI/UX y Redacción de Contenido • CDMX 2026
     </div>
   </div>
 
   <script>
+    const servicios = [
+      { id: "web", nombre: "Desarrollo Web", desc: "Sitios, landing pages, e-commerce" },
+      { id: "api", nombre: "Desarrollo de APIs", desc: "REST, GraphQL, integraciones" },
+      { id: "mant", nombre: "Mantenimiento Web", desc: "Actualizaciones y soporte" },
+      { id: "diseno", nombre: "Diseño UI/UX", desc: "Wireframes, prototipos, interfaces" },
+      { id: "mkt", nombre: "Marketing Digital", desc: "Redes, SEO, campañas" },
+      { id: "contenido", nombre: "Redacción de Contenido", desc: "Blog, copy, SEO content" }
+    ];
+
+    let servicioActual = null;
+
+    // Renderizar tarjetas de servicios
+    function renderServicios() {
+      const grid = document.getElementById('servicesGrid');
+      grid.innerHTML = '';
+      servicios.forEach(s => {
+        const card = document.createElement('div');
+        card.className = 'service-card';
+        card.innerHTML = `
+          <h3>${s.nombre}</h3>
+          <p>${s.desc}</p>
+        `;
+        card.onclick = () => seleccionarServicio(s);
+        grid.appendChild(card);
+      });
+    }
+
+    function seleccionarServicio(servicio) {
+      servicioActual = servicio;
+      document.getElementById('step1').style.display = 'none';
+      document.getElementById('step2').style.display = 'block';
+      document.getElementById('serviceTitle').textContent = servicio.nombre;
+    }
+
+    function volverAServicios() {
+      document.getElementById('step2').style.display = 'none';
+      document.getElementById('resultado').style.display = 'none';
+      document.getElementById('step1').style.display = 'block';
+    }
+
     function calcular() {
+      if (!servicioActual) return;
+
       const gastos = parseFloat(document.getElementById('gastos').value) || 0;
       const ingreso = parseFloat(document.getElementById('ingreso').value) || 0;
       const impuestos = parseFloat(document.getElementById('impuestos').value) || 0;
-      const horas = parseFloat(document.getElementById('horas').value) || 120;
+      const horas = parseFloat(document.getElementById('horas').value) || 115;
 
       const neto = gastos + ingreso;
       const bruto = neto / (1 - impuestos / 100);
       const tarifaHora = Math.round(bruto / horas);
 
-      document.getElementById('tarifa').textContent = `$${tarifaHora} MXN/hora`;
+      document.getElementById('tarifaHora').textContent = '$' + tarifaHora.toLocaleString('es-MX');
+      document.getElementById('resultService').textContent = servicioActual.nombre;
 
-      // Horas estimadas por paquete (2026)
-      const paquetes = {
-        web: { basico: 25, estandar: 55, premium: 110 },
-        api: { basico: 30, estandar: 50, premium: 90 },
-        mkt: { basico: 20, estandar: 40, premium: 70 }
-      };
+      const mult = 1.38; // margen para proyecto fijo
 
-      // Multiplicador proyecto fijo (1.35 para margen)
-      const multiplicador = 1.35;
+      let htmlPrecios = '';
 
-      document.getElementById('web-basico').textContent = `$${(tarifaHora * paquetes.web.basico * multiplicador).toLocaleString('es-MX')}`;
-      document.getElementById('web-estandar').textContent = `$${(tarifaHora * paquetes.web.estandar * multiplicador).toLocaleString('es-MX')}`;
-      document.getElementById('web-premium').textContent = `$${(tarifaHora * paquetes.web.premium * multiplicador).toLocaleString('es-MX')}`;
+      if (servicioActual.id === "diseno") {
+        htmlPrecios = `
+          <div class="price-item"><span>Básico (Wireframes + 5 pantallas)</span><span>$${(tarifaHora * 35 * mult).toLocaleString('es-MX')}</span></div>
+          <div class="price-item"><span>Estándar (Diseño completo Figma + Prototipo)</span><span>$${(tarifaHora * 70 * mult).toLocaleString('es-MX')}</span></div>
+          <div class="price-item"><span>Premium (Research + Testing + Handoff)</span><span>$${(tarifaHora * 120 * mult).toLocaleString('es-MX')}</span></div>
+        `;
+      } else if (servicioActual.id === "contenido") {
+        htmlPrecios = `
+          <div class="price-item"><span>Básico (10 artículos de 800 palabras)</span><span>$${(tarifaHora * 45 * mult).toLocaleString('es-MX')}</span></div>
+          <div class="price-item"><span>Estándar (20 artículos + SEO básico)</span><span>$${(tarifaHora * 85 * mult).toLocaleString('es-MX')}</span></div>
+          <div class="price-item"><span>Premium (Estrategia + 30 piezas + Copywriting)</span><span>$${(tarifaHora * 140 * mult).toLocaleString('es-MX')}</span></div>
+        `;
+      } else {
+        // Paquetes genéricos para los demás (puedes expandir)
+        htmlPrecios = `<p style="color:var(--muted);">Paquetes personalizados según el servicio seleccionado.</p>`;
+      }
 
-      document.getElementById('api-basico').textContent = `$${(tarifaHora * paquetes.api.basico * multiplicador).toLocaleString('es-MX')}`;
-      document.getElementById('api-estandar').textContent = `$${(tarifaHora * paquetes.api.estandar * multiplicador).toLocaleString('es-MX')}`;
-      document.getElementById('api-premium').textContent = `$${(tarifaHora * paquetes.api.premium * multiplicador).toLocaleString('es-MX')}`;
-
-      document.getElementById('mkt-basico').textContent = `$${(tarifaHora * paquetes.mkt.basico * multiplicador).toLocaleString('es-MX')}`;
-      document.getElementById('mkt-estandar').textContent = `$${(tarifaHora * paquetes.mkt.estandar * multiplicador).toLocaleString('es-MX')}`;
-      document.getElementById('mkt-premium').textContent = `$${(tarifaHora * paquetes.mkt.premium * multiplicador).toLocaleString('es-MX')}`;
-
-      document.getElementById('resultado').classList.remove('hidden');
+      document.getElementById('priceItems').innerHTML = htmlPrecios;
+      document.getElementById('resultado').style.display = 'block';
+      document.getElementById('resultado').scrollIntoView({ behavior: 'smooth' });
     }
+
+    // Inicializar
+    renderServicios();
   </script>
 </body>
 </html>
